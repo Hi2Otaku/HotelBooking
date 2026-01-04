@@ -1,0 +1,91 @@
+﻿@model HotelBookingMVC.ViewModels.RoomEditVM
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Room</title>
+    <link rel="stylesheet" href="~/css/edit-room.css" />
+</head>
+<body>
+    <div class="container">
+        <h1>Edit Room</h1>
+        <p>Update room information</p>
+
+        <div class="navigation">
+            <a href="/Room" class="btn">← Back to Room List</a>
+        </div>
+
+        <form method="post" action="/Room/Edit">
+            <input type="hidden" name="Id" value="@Model.Id" />
+
+            <div class="form-group">
+                <label for="RoomId">Room ID</label>
+                <input type="text" id="RoomId" name="RoomId" value="@Model.RoomId" required />
+                <span class="text-danger">@Html.ValidationMessageFor(m => m.RoomId)</span>
+            </div>
+
+            <div class="form-group">
+                <label for="RoomNumber">Room Number</label>
+                <input type="text" id="RoomNumber" name="RoomNumber" value="@Model.RoomNumber" required />
+                <span class="text-danger">@Html.ValidationMessageFor(m => m.RoomNumber)</span>
+            </div>
+
+            <div class="form-group">
+                <label for="Capacity">Capacity</label>
+                <input type="number" id="Capacity" name="Capacity" value="@Model.Capacity" min="1" max="20" required />
+                <span class="text-danger">@Html.ValidationMessageFor(m => m.Capacity)</span>
+            </div>
+
+            <div class="form-group">
+                <label for="PricePerNight">Price Per Night</label>
+                <input type="number" id="PricePerNight" name="PricePerNight" value="@Model.PricePerNight" step="0.01" min="0.01" required />
+                <span class="text-danger">@Html.ValidationMessageFor(m => m.PricePerNight)</span>
+            </div>
+
+            <div class="form-group">
+                <label for="Description">Description</label>
+                <textarea id="Description" name="Description" rows="4">@Model.Description</textarea>
+                <span class="text-danger">@Html.ValidationMessageFor(m => m.Description)</span>
+            </div>
+
+            <div class="form-group">
+                <label for="IsAvailable">
+                    <input type="checkbox" id="IsAvailable" name="IsAvailable" value="true" @(Model.IsAvailable ? "checked" : "") />
+                    Available
+                </label>
+                <input type="hidden" name="IsAvailable" value="false" />
+                <span class="text-danger">@Html.ValidationMessageFor(m => m.IsAvailable)</span>
+            </div>
+
+            <div class="form-group">
+                <label for="RoomTypeId">Room Type</label>
+                <select asp-for="RoomTypeId" asp-items="Model.RoomTypes" class="form-control" required>
+                    <option value="">-- Select Room Type --</option>
+                </select>
+                <span class="text-danger">@Html.ValidationMessageFor(m => m.RoomTypeId)</span>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Update Room</button>
+                <button type="button" class="btn btn-secondary" onclick="history.back()">Cancel</button>
+            </div>
+        </form>
+
+        @if (TempData["successMessage"] != null)
+        {
+            <div class="alert alert-success">
+                @TempData["successMessage"]
+            </div>
+        }
+
+        @if (TempData["errorMessage"] != null)
+        {
+            <div class="alert alert-error">
+                @TempData["errorMessage"]
+            </div>
+        }
+    </div>
+</body>
+</html>

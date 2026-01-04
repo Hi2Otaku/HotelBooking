@@ -1,0 +1,58 @@
+﻿@page
+@model HotelBooking.WebApp.Pages.Admin.IndexModel
+@{
+	ViewData["Title"] = "Dashboard";
+	Layout = "_AdminLayout";
+}
+<h1 class="fw-bold mb-4">Admin Dashboard</h1>
+<div class="row g-4">
+	<div class="col-md-6 col-lg-3">
+		<div class="card p-3 shadow-sm text-center">
+			<p class="text-muted mb-1">Total Bookings</p>
+			<h3 class="fw-bold">@Model.TotalBookings</h3>
+		</div>
+	</div>
+	<div class="col-md-6 col-lg-3">
+		<div class="card p-3 shadow-sm text-center">
+			<p class="text-muted mb-1">Total Rooms</p>
+			<h3 class="fw-bold">@Model.TotalRooms</h3>
+		</div>
+	</div>
+	<div class="col-md-6 col-lg-3">
+		<div class="card p-3 shadow-sm text-center bg-success text-white">
+			<p class="mb-1">Available Rooms</p>
+			<h3 class="fw-bold">@Model.AvailableRooms</h3>
+		</div>
+	</div>
+	<div class="col-md-6 col-lg-3">
+		<div class="card p-3 shadow-sm text-center bg-warning">
+			<p class="mb-1">Out Of Service Rooms</p>
+			<h3 class="fw-bold">@Model.OccupiedRooms</h3>
+		</div>
+	</div>
+</div>
+
+<div class="card p-4 mt-5 shadow-sm">
+	<h3 class="fw-bold mb-3">Recent Bookings</h3>
+	<table class="table table-hover">
+		<thead>
+			<tr>
+				<th>Guest</th>
+				<th>Room</th>
+				<th>Check-in</th>
+				<th>Status</th>
+			</tr>
+		</thead>
+		<tbody>
+			@foreach (var booking in Model.RecentBookings)
+			{
+				<tr>
+					<td>@Model.GetUserName(booking.UserId)</td>
+					<td>Room @Model.GetRoomNumber(booking.RoomId)</td>
+					<td>@booking.CheckInDate.ToShortDateString()</td>
+					<td><span class="badge bg-primary">@booking.BookingStatus</span></td>
+				</tr>
+			}
+		</tbody>
+	</table>
+</div>

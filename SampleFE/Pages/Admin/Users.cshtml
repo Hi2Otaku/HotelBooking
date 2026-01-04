@@ -1,0 +1,58 @@
+﻿@page
+@model HotelBooking.WebApp.Pages.Admin.UsersModel
+@{
+    ViewData["Title"] = "Manage Users";
+    Layout = "_AdminLayout";
+}
+<h1 class="fw-bold mb-4">Manage Users</h1>
+<div class="card p-4 shadow-sm">
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Last Active</th>
+                <th>Roles</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var user in Model.AllUsers)
+            {
+                <tr>
+                    <td>@user.UserName</td>
+                    <td>@user.Email</td>
+                    <td>@(user.LastActive?.ToString("g") ?? "N/A")</td>
+                    <td>                         
+                        @user.Roles.FirstOrDefault().ToString()
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+@* <h1 class="fw-bold mb-4">Manage Users</h1>
+<div class="card p-4 shadow-sm">
+    <table class="table table-hover">
+        <thead><tr><th>User Name</th><th>Email</th><th>Last Active</th><th>Role</th></tr></thead>
+        <tbody>
+            @foreach (var user in Model.AllUsers)
+            {
+                <tr>
+                    <td>@user.UserName</td>
+                    <td>@user.Email</td>
+                    <td>@(user.LastActive?.ToString("g") ?? "N/A")</td>
+                    <td>
+                        @if (user.Email == "admin@hotel.com")
+                        {
+                            <span class="badge bg-danger">Admin</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-info">Customer</span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div> *@

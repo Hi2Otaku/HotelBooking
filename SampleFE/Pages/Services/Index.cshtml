@@ -1,0 +1,36 @@
+﻿@page
+@model SampleFE.Pages.Services.IndexModel
+@{
+    ViewData["Title"] = "Our Services";
+}
+
+<main>
+    <div class="container py-5">
+        <div class="text-center mb-5">
+            <h1 class="fw-bold">Hotel Services</h1>
+            <p class="lead text-muted">Enhance your stay with our premium services and amenities.</p>
+        </div>
+
+        <div class="row g-4">
+            @foreach (var service in Model.AvailableServices)
+            {
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">@service.Name</h5>
+                            <p class="card-text">@service.Description</p>
+                        </div>
+                        @if (service.Price > 0)
+                        {
+                            <div class="card-footer bg-transparent border-top-0">
+                                <p class="fw-bold fs-5 text-primary">
+                                    @service.Price.ToString("C")
+                                </p>
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</main>

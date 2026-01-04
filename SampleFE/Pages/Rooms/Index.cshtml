@@ -1,0 +1,298 @@
+﻿@page
+@model HotelBooking.WebApp.Pages.Rooms.IndexModel
+@{
+    ViewData["Title"] = "Available Rooms";
+
+
+}
+
+<link rel="stylesheet" href="~/css/room-list.css">
+
+<div class="hero-section-1">
+    <div class="container">
+        <div class="row justify-content-center text-center">
+            <div class="col-lg-8">
+                <h1 class="display-5 fw-bold mb-2">Discover Your Perfect Room</h1>
+                <p class="mb-0">Find the ideal accommodation from our collection of premium rooms</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <div class="stats-bar">
+        <div class="d-flex align-items-center gap-3">
+            <h5 class="mb-0 text-primary fw-bold">@Model.TotalItems Total Rooms</h5>
+            <span class="badge bg-primary">@Model.FilteredRooms.Count() Showing</span>
+        </div>
+
+        <div class="d-flex align-items-center gap-3">
+            <form method="get" class="d-flex align-items-center gap-2">
+                <input type="hidden" asp-for="SelectedRoomTypeId" />
+                <input type="hidden" asp-for="MaxPrice" />
+                <input type="hidden" asp-for="MinPrice" />
+                <input type="hidden" asp-for="RoomId" />
+                <input type="hidden" asp-for="RoomNumber" />
+                <input type="hidden" asp-for="MinCapacity" />
+                <input type="hidden" asp-for="MaxCapacity" />
+                <input type="hidden" asp-for="MinRating" />
+                <input type="hidden" asp-for="IsAvailable" />
+                <input type="hidden" asp-for="PageNumber" />
+
+                <select asp-for="SortBy" asp-items="Model.SortOptions" class="form-select form-select-sm" style="width: 150px;" onchange="this.form.submit()">
+                </select>
+
+                <select asp-for="SortDirection" class="form-select form-select-sm" style="width: 140px;" onchange="this.form.submit()">
+                    <option value="asc">↑ Ascending</option>
+                    <option value="desc">↓ Descending</option>
+                </select>
+
+                <select asp-for="PageSize" asp-items="Model.PageSizeOptions" class="form-select form-select-sm" style="width: 120px;" onchange="this.form.submit()">
+                </select>
+            </form>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-3">
+            <div class="filter-section sticky-top" style="top: 20px;">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h4 class="fw-bold mb-0">
+                        <i class="fas fa-filter me-2"></i>Filters
+                    </h4>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-search me-2"></i>Apply
+                    </button>
+                </div>
+
+                <form method="get" id="filterForm">
+                    <input type="hidden" asp-for="PageNumber" value="1" />
+                    <input type="hidden" asp-for="SortBy" />
+                    <input type="hidden" asp-for="SortDirection" />
+                    <input type="hidden" asp-for="PageSize" />
+                    <div class="mb-4">
+                        <h6 class="fw-bold text-primary mb-3">Search</h6>
+
+                        <div class="mb-3">
+                            <label asp-for="RoomId" class="form-label">Room ID</label>
+                            <input asp-for="RoomId" type="text" class="form-control"
+                                   placeholder="Search room ID..."
+                                   oninput="autoSubmitSearch(this)">
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="RoomNumber" class="form-label">Room Number</label>
+                            <input asp-for="RoomNumber" type="text" class="form-control"
+                                   placeholder="Search room number..."
+                                   oninput="autoSubmitSearch(this)">
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <h6 class="fw-bold text-primary mb-3">Category</h6>
+
+                        <div class="mb-3">
+                            <label asp-for="SelectedRoomTypeId" class="form-label">Room Type</label>
+                            <select asp-for="SelectedRoomTypeId" asp-items="Model.RoomTypeOptions" class="form-select">
+                                <option value="">All Types</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="IsAvailable" class="form-label">Availability</label>
+                            <select asp-for="IsAvailable" class="form-select">
+                                <option value="">All Rooms</option>
+                                <option value="true">Available Only</option>
+                                <option value="false">Unavailable Only</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <h6 class="fw-bold text-primary mb-3">Price Range (VND)</h6>
+
+                        <div class="row g-2">
+                            <div class="col-6">
+                                <label asp-for="MinPrice" class="form-label">Min Price</label>
+                                <input asp-for="MinPrice" type="number" class="form-control"
+                                       placeholder="@Model.FormatVND(Model.DbMinPrice)"
+                                       min="@Model.DbMinPrice" max="@Model.DbMaxPrice"
+                                       value="@(Model.MinPrice?.ToString() ?? Model.DbMinPrice.ToString())">
+                            </div>
+                            <div class="col-6">
+                                <label asp-for="MaxPrice" class="form-label">Max Price</label>
+                                <input asp-for="MaxPrice" type="number" class="form-control"
+                                       placeholder="@Model.FormatVND(Model.DbMaxPrice)"
+                                       min="@Model.DbMinPrice" max="@Model.DbMaxPrice"
+                                       value="@(Model.MaxPrice?.ToString() ?? Model.DbMaxPrice.ToString())">
+                            </div>
+                        </div>
+
+                        <div class="mt-2">
+                            <small class="text-muted">
+                                Range: @Model.FormatVND(Model.DbMinPrice) - @Model.FormatVND(Model.DbMaxPrice)
+                            </small>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+
+                        <h6 class="fw-bold text-primary mb-3">Capacity</h6>
+
+                        <div class="row g-2">
+                            <div class="col-6">
+                                <label asp-for="MinCapacity" class="form-label">Min</label>
+                                <input asp-for="MinCapacity" type="number" class="form-control" min="1" max="10" placeholder="1">
+                            </div>
+                            <div class="col-6">
+                                <label asp-for="MaxCapacity" class="form-label">Max</label>
+                                <input asp-for="MaxCapacity" type="number" class="form-control" min="1" max="10" placeholder="10">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+
+                        <h6 class="fw-bold text-primary mb-3">Minimum Rating</h6>
+                        <select asp-for="MinRating" class="form-select">
+                            <option value="">Any Rating</option>
+                            <option value="1">⭐ 1+ Stars</option>
+                            <option value="2">⭐⭐ 2+ Stars</option>
+                            <option value="3">⭐⭐⭐ 3+ Stars</option>
+                            <option value="4">⭐⭐⭐⭐ 4+ Stars</option>
+                            <option value="4.5">⭐⭐⭐⭐⭐ 4.5+ Stars</option>
+                        </select>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-search me-2"></i>Apply
+                        </button>
+                       <button type="button" class="btn btn-outline-secondary btn-sm" onclick="window.location.href='/Rooms'">Clear All</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-lg-9">
+            @if (!Model.FilteredRooms.Any())
+            {
+                <div class="text-center py-5">
+                    <i class="fas fa-search fa-3x text-muted mb-3"></i>
+                    <h4 class="text-muted">No rooms found</h4>
+                    <p class="text-muted">Try adjusting your filters to find more rooms.</p>
+                </div>
+            }
+            else
+            {
+                <div class="row g-4">
+                    @foreach (var room in Model.FilteredRooms)
+                    {
+                        <div class="col-lg-4 col-md-6">
+                            <a href="/Rooms/Details/@room.Id" class="text-decoration-none">
+                                <div class="card room-card h-100 shadow-sm">
+                                    <div class="room-image">
+                                        @if (Model.Images.FirstOrDefault(x => x.RoomId == room.Id) == null)
+                                        {
+                                            <i class="fas fa-bed fa-2x"></i>
+                                        } else
+                                        {
+                                            <img src="@(Model.Images.FirstOrDefault(x => x.RoomId == room.Id).ImageUrl)" class="img-fluid" style="height: 210px; width: 450px" />
+                                        }
+                                        
+                                    </div>
+                                    <div class="card-body d-flex flex-column">
+                                        <div class="mb-3">
+                                            <h5 class="card-title fw-bold mb-2 text-dark">Room: @room.RoomNumber</h5>
+                                            <p class="text-muted small mb-2">Room ID: @room.RoomId</p>
+                                            <p class="text-muted small mb-2">Type: @room.RoomType.Description</p>
+                                            <div class="d-flex flex-wrap gap-2 mb-3">
+                                                <span class="capacity-badge">
+                                                    <i class="fas fa-users me-1"></i>Capacity: @room.Capacity
+                                                </span>
+                                                <span class="availability-badge @(room.IsAvailable ? "available" : "unavailable")">
+                                                    <i class="fas fa-@(room.IsAvailable ? "check-circle" : "times-circle") me-1"></i>
+                                                    @(room.IsAvailable ? "Available" : "Unavailable")
+                                                </span>
+                                            </div>
+
+                                            @if (room.TotalReviews > 0)
+                                            {
+                                                <div class="rating-badge mb-2">
+                                                    <i class="fas fa-star"></i>
+                                                    @room.AverageRating.ToString("F1") (@room.TotalReviews reviews)
+                                                </div>
+                                            }
+
+                                            <p class="text-muted small">Description: @room.Description</p>
+                                        </div>
+
+                                        <div class="mt-auto">
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <div class="price-tag">
+                                                    @Model.FormatVND(room.PricePerNight * 25000)<small class="opacity-75">/night</small>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    }
+                </div>
+            }
+
+            @if (Model.TotalPages > 1)
+            {
+                <nav class="mt-5">
+                    <ul class="pagination">
+                        <li class="page-item @(Model.PageNumber <= 1 ? "disabled" : "")">
+                            <a class="page-link" href="@Model.BuildPaginationUrl(1)"
+                               onclick="@(Model.PageNumber <= 1 ? "return false;" : "")">
+                                <i class="fas fa-angle-double-left"></i>
+                            </a>
+                        </li>
+
+                        <li class="page-item @(Model.PageNumber <= 1 ? "disabled" : "")">
+                            <a class="page-link" href="@Model.BuildPaginationUrl(Model.PageNumber - 1)"
+                               onclick="@(Model.PageNumber <= 1 ? "return false;" : "")">
+                                <i class="fas fa-angle-left"></i>
+                            </a>
+                        </li>
+
+                        @for (int i = Math.Max(1, Model.PageNumber - 2); i <= Math.Min(Model.TotalPages, Model.PageNumber + 2); i++)
+                        {
+                            <li class="page-item @(i == Model.PageNumber ? "active" : "")">
+                                <a class="page-link" href="@Model.BuildPaginationUrl(i)">@i</a>
+                            </li>
+                        }
+
+                        <li class="page-item @(Model.PageNumber >= Model.TotalPages ? "disabled" : "")">
+                            <a class="page-link" href="@Model.BuildPaginationUrl(Model.PageNumber + 1)"
+                               onclick="@(Model.PageNumber >= Model.TotalPages ? "return false;" : "")">
+                                <i class="fas fa-angle-right"></i>
+                            </a>
+                        </li>
+
+                        <li class="page-item @(Model.PageNumber >= Model.TotalPages ? "disabled" : "")">
+                            <a class="page-link" href="@Model.BuildPaginationUrl(Model.TotalPages)"
+                               onclick="@(Model.PageNumber >= Model.TotalPages ? "return false;" : "")">
+                                <i class="fas fa-angle-double-right"></i>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+
+                <div class="text-center mt-3">
+                    <small class="text-muted">
+                        Showing @((Model.PageNumber - 1) * Model.PageSize + 1) to @(Math.Min(Model.PageNumber * Model.PageSize, Model.TotalItems)) of @Model.TotalItems rooms
+                    </small>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<script src="~/js/room-list.js"></script>

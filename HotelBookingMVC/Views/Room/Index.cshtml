@@ -1,0 +1,113 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Admin - Room Management</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="~/css/room-management.css" />
+</head>
+<body>
+    <div class="admin-header">
+        <h1>🏨 Admin Room Management</h1>
+        <p class="admin-subtitle">Manage hotel rooms, view details, and update availability</p>
+    </div>
+
+    <div class="main-container">
+        <div id="errorMessage"></div>
+
+        <div class="controls-section">
+            <div class="control-group">
+                <label for="filterBy">Filter By:</label>
+                <select id="filterBy">
+                    <option value="">-- Select Filter --</option>
+                    <option value="roomnumber">Room Number</option>
+                    <option value="roomid">Room ID</option>
+                    <option value="description">Description</option>
+                    <option value="available">Available (true/false)</option>
+                    <option value="capacity">Capacity</option>
+                    <option value="minprice">Min Price</option>
+                    <option value="maxprice">Max Price</option>
+                    <option value="minrating">Min Rating</option>
+                    <option value="roomtype">Room Type</option>
+
+                </select>
+            </div>
+
+            <div class="control-group">
+                <label for="searchTerm">Search Term:</label>
+                <input type="text" id="searchTerm" placeholder="Enter search term" />
+            </div>
+
+            <div class="control-group">
+                <label for="sortBy">Sort By:</label>
+                <select id="sortBy">
+                    <option value="roomnumber">Room Number</option>
+                    <option value="roomid">Room ID</option>
+                    <option value="capacity">Capacity</option>
+                    <option value="roomtype">RoomType</option>
+                    <option value="price">Price</option>
+                    <option value="available">Available</option>
+                    <option value="rating">Rating</option>
+                    <option value="reviews">Reviews</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <label for="sortOrder">Order:</label>
+                <select id="sortOrder">
+                    <option value="asc">Ascending</option>
+                    <option value="desc">Descending</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <label for="pageSize">Page Size:</label>
+                <select id="pageSize">
+                    <option value="5">5</option>
+                    <option value="10" selected>10</option>
+                    <option value="20">20</option>
+                    <option value="50">50</option>
+                </select>
+            </div>
+
+            <div class="action-buttons">
+                <a href="/Room/Create" class="btn btn-success">Create</a>
+                <button type="button" class="btn btn-primary" onclick="loadRooms()">Search</button>
+                <button type="button" class="btn btn-secondary" onclick="clearFilters()">Clear</button>
+            </div>
+        </div>
+
+        <div id="loading">
+            <div class="loading-spinner"></div>
+            Loading rooms...
+        </div>
+
+        <div id="resultsInfo"></div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Room Number</th>
+                        <th>Room ID</th>
+                        <th>Capacity</th>
+                        <th>Room Type</th>
+                        <th>Price/Night</th>
+                        <th>Description</th>
+                        <th>Available</th>
+                        <th>Rating</th>
+                        <th>Reviews</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="roomTableBody">
+                </tbody>
+            </table>
+        </div>
+
+        <div id="pagination"></div>
+    </div>
+
+    <script src="~/js/Room/room-management.js"></script>
+</body>
+</html>

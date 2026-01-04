@@ -1,0 +1,38 @@
+﻿@* @page
+@using Microsoft.AspNetCore.Authentication
+@using Microsoft.AspNetCore.Authentication.Cookies
+@using Microsoft.AspNetCore.Mvc
+@using Microsoft.AspNetCore.Mvc.RazorPages
+
+@functions {
+    public async Task<IActionResult> OnGetAsync()
+    {
+        // Explicitly sign out of the cookie authentication scheme
+        await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
+
+        // Immediately redirect to the home page
+        return RedirectToPage("/Index");
+    }
+} *@
+
+@page
+@using Microsoft.AspNetCore.Authentication
+@using Microsoft.AspNetCore.Authentication.Cookies
+@using Microsoft.AspNetCore.Mvc
+@using Microsoft.AspNetCore.Mvc.RazorPages
+@using SampleFE.Services
+@inject ApiClientService ApiClient
+@functions {
+    public async Task<IActionResult> OnGetAsync()
+    {
+        // Call the API to handle server-side logout logic (e.g., blacklist token).
+        await ApiClient.LogoutAsync();
+
+        // Also clear the cookie from the front-end's perspective.
+        // The API response should also contain a Set-Cookie header to expire it.        
+        await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
+        Response.Cookies.Delete("AuthToken");
+
+        return RedirectToPage("/Index");
+    }
+}

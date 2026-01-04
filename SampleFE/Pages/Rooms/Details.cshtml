@@ -1,0 +1,191 @@
+﻿@page "{id:guid}"
+@model SampleFE.Pages.Rooms.DetailsModel
+@{
+	ViewData["Title"] = Model.Room?.RoomNumber ?? "Room Details";
+
+	var firstImg = Model.Images.FirstOrDefault();
+
+	string displayImg = "https://upload.wikimedia.org/wikipedia/commons/7/75/No_image_available.png";
+	if (firstImg != null)
+	{
+		displayImg = firstImg.ImageUrl;
+	}	
+}
+<link href="~/css/room-detail.css" rel="stylesheet" />
+
+<main>
+	@if (Model.Room != null)
+	{
+		<div class="room-header">
+			<div class="container">
+				<div class="header-content">
+					<div class="room-title">
+						<h1>@Model.Room.RoomType.Description @Model.Room.RoomNumber</h1>
+						<p class="room-subtitle">@Model.Room.Description</p>
+					</div>
+					<div class="room-price">
+						<span class="price">@((Model.Room.PricePerNight * 25000).ToString("N0"))VNĐ</span>
+						<span class="price-unit">/night</span>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="container room-content">
+			<div class="row g-5">
+				<div class="col-lg-8">
+					<div class="room-gallery">
+						<div class="main-image">
+							<div class="image-placeholder">
+								<i class="bi bi-camera"><img src="@displayImg" alt="Thumbnail" style="height: 400px; width: 1050px" /></i>
+								<span>Room Image</span>
+							</div>
+						</div>
+						<div class="thumbnail-grid">
+							@foreach (var image in Model.Images.Take(4))
+							{
+								<div class="thumbnail-item">
+									<div class="thumbnail-placeholder">
+										<i class="bi bi-image"><img src="@image.ImageUrl" alt="Image" /></i>
+									</div>
+								</div>
+							}
+						</div>
+					</div>
+
+					<div class="room-features">
+						<h3>Features & Services</h3>
+						@if (Model.AssignedServices.Any())
+						{
+							<div class="services-grid">
+								@foreach (var service in Model.AssignedServices)
+								{
+									<div class="service-item">
+										<i class="bi bi-check-circle-fill"></i>
+										<span>@service.Name</span>
+									</div>
+								}
+							</div>
+						}
+						else
+						{
+							<p class="no-services">This room includes standard hotel amenities.</p>
+						}
+					</div>
+				</div>
+
+				<div class="col-lg-4">
+					<div class="booking-card">
+						<div class="booking-header">
+							<h3>Book This Room</h3>
+							<div class="availability-status @(Model.Room.IsAvailable ? "available" : "unavailable")">
+								@if (Model.Room.IsAvailable)
+								{
+									<i class="bi bi-check-circle-fill"></i>
+									<span>Available</span>
+								}
+								else
+								{
+									<i class="bi bi-x-circle-fill"></i>
+									<span>Out of Service</span>
+								}
+							</div>
+						</div>
+
+						@if (Model.Room.IsAvailable)
+						{
+							@if (User.Identity.IsAuthenticated && User.IsInRole("Customer"))
+							{
+								<form method="post" asp-page-handler="BookRoom">
+									<div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+									<input type="hidden" asp-for="Booking.RoomId" value="@Model.Room.Id" />
+									<div class="mb-3">
+										<label asp-for="Booking.CheckInDate" class="form-label"></label>
+										<input asp-for="Booking.CheckInDate" class="form-control" />
+										<span asp-validation-for="Booking.CheckInDate" class="text-danger"></span>
+									</div>
+									<div class="mb-3">
+										<label asp-for="Booking.CheckOutDate" class="form-label"></label>
+										<input asp-for="Booking.CheckOutDate" class="form-control" />
+										<span asp-validation-for="Booking.CheckOutDate" class="text-danger"></span>
+									</div>
+									<button type="submit" class="btn btn-primary btn-lg w-100 mt-3" onclick="return confirm('Bạn chắc chắn muốn đặt phòng này?')">Confirm Booking</button>
+								</form>
+							}
+							else
+							{
+								<div class="alert alert-info">
+									<a asp-page="/Auth/Login" asp-route-returnUrl="@Url.Page("/Rooms/Details", new { id = Model.Room.Id })" class="alert-link">Login as a customer</a> to book this room.
+								</div>
+							}
+						}
+						else
+						{
+							<div class="alert alert-warning">
+								This room is currently out of service and cannot be booked.
+							</div>
+						}
+					</div>
+				</div>
+			</div>
+
+			<div class="reviews-section">
+				<div class="reviews-header">
+					<h3>Customer Reviews</h3>
+					<span class="review-count">(@Model.Reviews.Count())</span>
+				</div>
+
+				@if (Model.CanUserReview)
+				{
+					<div class="review-form-card">
+						<h4>Write a Review</h4>
+						<form method="post" asp-page-handler="AddReview">
+							<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+							<input type="hidden" asp-for="NewReview.RoomId" value="@Model.Room.Id" />
+							<div class="rating-input">
+								<label asp-for="NewReview.Rating" class="form-label">Your Rating</label>
+								<select asp-for="NewReview.Rating" class="form-select" style="width: 120px">
+									<option value="5">5 Stars</option>
+									<option value="4">4 Stars</option>
+									<option value="3">3 Stars</option>
+									<option value="2">2 Stars</option>
+									<option value="1">1 Star</option>
+								</select>
+							</div>
+							<div class="review-content">
+								<label asp-for="NewReview.Content" class="form-label">Your Review</label>
+								<textarea asp-for="NewReview.Content" class="form-control" rows="4"></textarea>
+								<span asp-validation-for="NewReview.Content" class="text-danger"></span>
+							</div>
+							<button type="submit" class="btn btn-primary">Submit Review</button>
+						</form>
+					</div>
+				}
+				else if (User.Identity.IsAuthenticated)
+				{
+					<div class="alert alert-info">You can review this room after you have completed a booking for it.</div>
+				}
+
+				<div class="reviews-list">
+					@foreach (var review in Model.Reviews)
+					{
+						<div class="review-card">
+							<div class="review-header">
+								<div class="reviewer-info">
+									<h5>@review.UserName</h5>
+									<span class="review-date">@review.CreatedAt.ToShortDateString()</span>
+								</div>
+								<div class="rating-display">
+									<span class="rating-stars">@review.Rating/5</span>
+									<i class="bi bi-star-fill"></i>
+								</div>
+							</div>
+							<p class="review-text">@review.Content</p>
+						</div>
+					}
+				</div>
+			</div>
+		</div>
+	}
+</main>

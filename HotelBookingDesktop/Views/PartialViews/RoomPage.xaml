@@ -1,0 +1,213 @@
+﻿<UserControl x:Class="HotelBookingDesktop.Views.PartialViews.RoomPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             d:DesignHeight="600" d:DesignWidth="1000">
+
+    <UserControl.Resources>
+        <!-- Style cho Button hiện đại -->
+        <Style x:Key="ModernButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#FF4A90E2"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="12,8"/>
+            <Setter Property="Margin" Value="5,0"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                CornerRadius="4"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" 
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#FF357ABD"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="Background" Value="#FF2E6BA8"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Style cho GroupBox hiện đại -->
+        <Style x:Key="ModernGroupBoxStyle" TargetType="GroupBox">
+            <Setter Property="BorderBrush" Value="#FFCCCCCC"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Foreground" Value="#FF333333"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="GroupBox">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+                            <Border Grid.Row="0" 
+                                    Background="#FFF8F8F8" 
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="1,1,1,0"
+                                    CornerRadius="4,4,0,0"
+                                    Padding="10,8">
+                                <ContentPresenter ContentSource="Header"/>
+                            </Border>
+                            <Border Grid.Row="1" 
+                                    Background="White"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="1,0,1,1"
+                                    CornerRadius="0,0,4,4">
+                                <ContentPresenter ContentSource="Content"/>
+                            </Border>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Style cho DataGrid hiện đại -->
+        <Style x:Key="ModernDataGridStyle" TargetType="DataGrid">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#FFCCCCCC"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+            <Setter Property="HorizontalGridLinesBrush" Value="#FFE0E0E0"/>
+            <Setter Property="AlternatingRowBackground" Value="#FFF8F8F8"/>
+            <Setter Property="RowHeaderWidth" Value="0"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="RowHeight" Value="35"/>
+            <Setter Property="Margin" Value="0"/>
+        </Style>
+
+        <!-- Style cho Header của DataGrid -->
+        <Style x:Key="ModernDataGridColumnHeaderStyle" TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="#FF4A90E2"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="10,8"/>
+            <Setter Property="BorderThickness" Value="0,0,1,0"/>
+            <Setter Property="BorderBrush" Value="#FF357ABD"/>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid Margin="0"
+          HorizontalAlignment="Stretch"
+          VerticalAlignment="Stretch">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header Buttons -->
+        <StackPanel Orientation="Horizontal" Grid.Row="0" HorizontalAlignment="Left" Margin="15,15,15,15">
+            <Button Content="Add Room" Style="{StaticResource ModernButtonStyle}" MinWidth="100" Click="AddRoom_Click"/>
+            <Button Content="Edit Room" Style="{StaticResource ModernButtonStyle}" MinWidth="100" Click="EditRoom_Click"/>
+            <Button Content="View Images" Style="{StaticResource ModernButtonStyle}" MinWidth="100" Click="ViewImageDetails_Click"/>
+            <Button Content="Refresh" Style="{StaticResource ModernButtonStyle}" MinWidth="100" Click="Refresh_Click"/>
+        </StackPanel>
+
+        <!-- Search & Filter -->
+        <GroupBox Header="Search &amp; Filter" Grid.Row="1" Margin="15,0,15,15" Style="{StaticResource ModernGroupBoxStyle}">
+            <Grid Margin="15">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" MinWidth="120"/>
+                    <ColumnDefinition Width="*" MinWidth="150"/>
+                    <ColumnDefinition Width="Auto" MinWidth="120"/>
+                    <ColumnDefinition Width="*" MinWidth="150"/>
+                    <ColumnDefinition Width="Auto" MinWidth="100"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Row 1 -->
+                <Label Content="Room Number:" Grid.Row="0" Grid.Column="0" VerticalAlignment="Center" FontWeight="Medium"/>
+                <TextBox x:Name="txtRoomNumber" Grid.Row="0" Grid.Column="1" Margin="10,5,15,5" Height="30"
+                         Padding="8,5" BorderBrush="#FFCCCCCC"/>
+
+                <Label Content="Room Type:" Grid.Row="0" Grid.Column="2" VerticalAlignment="Center" FontWeight="Medium"/>
+                <ComboBox x:Name="cmbRoomType" Grid.Row="0" Grid.Column="3" Margin="10,5,15,5" Height="30"
+                          Padding="8,5" BorderBrush="#FFCCCCCC"
+                          DisplayMemberPath="Description" SelectedValuePath="Id"/>
+
+                <Button Content="Search" Grid.Row="0" Grid.Column="4" Height="30"
+                        Style="{StaticResource ModernButtonStyle}" Click="Search_Click"/>
+
+                <!-- Row 2 -->
+                <Label Content="Room ID:" Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" FontWeight="Medium" Margin="0,5,0,0"/>
+                <TextBox x:Name="txtRoomId" Grid.Row="1" Grid.Column="1" Margin="10,10,15,5" Height="30"
+                         Padding="8,5" BorderBrush="#FFCCCCCC"/>
+
+                <Label Content="Min Price:" Grid.Row="1" Grid.Column="2" VerticalAlignment="Center" FontWeight="Medium" Margin="0,5,0,0"/>
+                <TextBox x:Name="txtMinPrice" Grid.Row="1" Grid.Column="3" Margin="10,10,15,5" Height="30"
+                         Padding="8,5" BorderBrush="#FFCCCCCC"/>
+
+                <Button Content="Clear" Grid.Row="1" Grid.Column="4" Height="30" Margin="0,5,0,0"
+                        Style="{StaticResource ModernButtonStyle}" Click="ClearFilter_Click"/>
+
+                <!-- Row 3 -->
+                <Label Content="Max Price:" Grid.Row="2" Grid.Column="0" VerticalAlignment="Center" FontWeight="Medium" Margin="0,5,0,0"/>
+                <TextBox x:Name="txtMaxPrice" Grid.Row="2" Grid.Column="1" Margin="10,10,15,5" Height="30"
+                         Padding="8,5" BorderBrush="#FFCCCCCC"/>
+
+                <Label Content="Min Rating:" Grid.Row="2" Grid.Column="2" VerticalAlignment="Center" FontWeight="Medium" Margin="0,5,0,0"/>
+                <TextBox x:Name="txtMinRating" Grid.Row="2" Grid.Column="3" Margin="10,10,15,5" Height="30"
+                         Padding="8,5" BorderBrush="#FFCCCCCC"/>
+
+                <!-- Row 4 -->
+                <Label Content="Min Capacity:" Grid.Row="3" Grid.Column="0" VerticalAlignment="Center" FontWeight="Medium" Margin="0,5,0,0"/>
+                <TextBox x:Name="txtMinCapacity" Grid.Row="3" Grid.Column="1" Margin="10,10,15,5" Height="30"
+                         Padding="8,5" BorderBrush="#FFCCCCCC"/>
+
+                <Label Content="Max Capacity:" Grid.Row="3" Grid.Column="2" VerticalAlignment="Center" FontWeight="Medium" Margin="0,5,0,0"/>
+                <TextBox x:Name="txtMaxCapacity" Grid.Row="3" Grid.Column="3" Margin="10,10,15,5" Height="30"
+                         Padding="8,5" BorderBrush="#FFCCCCCC"/>
+
+                <StackPanel Orientation="Vertical" Grid.Row="3" Grid.Column="4" Margin="0,10,0,0" VerticalAlignment="Center">
+                    <CheckBox x:Name="chkAvailableOnly" Content="Available Only" FontWeight="Medium"/>
+                    <CheckBox x:Name="chkWithRatingOnly" Content="With Rating Only" FontWeight="Medium" Margin="0,8,0,0"/>
+                </StackPanel>
+            </Grid>
+        </GroupBox>
+
+        <!-- Room Data Grid -->
+        <DataGrid x:Name="RoomGrid"
+                  Grid.Row="2"
+                  Margin="15,0,15,15"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  SelectionMode="Single"
+                  SelectionUnit="FullRow"
+                  CanUserSortColumns="True"
+                  HorizontalAlignment="Stretch"
+                  VerticalAlignment="Stretch"
+                  Style="{StaticResource ModernDataGridStyle}"
+                  ColumnHeaderStyle="{StaticResource ModernDataGridColumnHeaderStyle}"
+                  HorizontalScrollBarVisibility="Auto"
+                  VerticalScrollBarVisibility="Auto">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Room ID" Binding="{Binding RoomId}" Width="Auto" MinWidth="80"/>
+                <DataGridTextColumn Header="Room Number" Binding="{Binding RoomNumber}" Width="Auto" MinWidth="100"/>
+                <DataGridTextColumn Header="Type" Binding="{Binding RoomTypeName}" Width="Auto" MinWidth="120"/>
+                <DataGridTextColumn Header="Capacity" Binding="{Binding Capacity}" Width="Auto" MinWidth="80"/>
+                <DataGridTextColumn Header="Price/Night" Binding="{Binding PricePerNight, StringFormat={}{0:N0} ₫}" Width="Auto" MinWidth="100"/>
+                <DataGridCheckBoxColumn Header="Available" Binding="{Binding IsAvailable}" Width="Auto" MinWidth="80"/>
+                <DataGridTextColumn Header="Rating" Binding="{Binding RatingDisplay}" Width="Auto" MinWidth="100"/>
+                <DataGridTextColumn Header="Images" Binding="{Binding ImageCount}" Width="Auto" MinWidth="70"/>
+                <DataGridTextColumn Header="Description" Binding="{Binding Description}" Width="*" MinWidth="200"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</UserControl>

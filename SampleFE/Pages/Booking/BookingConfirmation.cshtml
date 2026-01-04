@@ -1,0 +1,37 @@
+﻿@page
+@model SampleFE.Pages.Booking.BookingConfirmationModel
+@{
+    ViewData["Title"] = "Booking Confirmation";
+}
+
+<main>
+    <div class="container py-5 text-center">
+        @if (Model.Booking != null)
+        {
+            <div class="alert alert-success">
+                <h4 class="alert-heading">Booking Confirmed!</h4>
+                <p>Thank you, @User.Identity.Name! Your booking for Room @Model.Room.RoomNumber is confirmed.</p>
+            </div>
+
+            <div class="card shadow-sm mx-auto" style="max-width: 500px;">
+                <div class="card-header fw-bold">
+                    Booking Details
+                </div>
+                <div class="card-body text-start">
+                    <p><strong>Confirmation ID:</strong> @Model.Booking.Id.ToString("N").Substring(0, 12)</p>
+                    <p><strong>Room:</strong> @Model.Room.RoomType.Description @Model.Room.RoomNumber</p>
+                    <p><strong>Check-in:</strong> @Model.Booking.CheckInDate.ToLongDateString()</p>
+                    <p><strong>Check-out:</strong> @Model.Booking.CheckOutDate.ToLongDateString()</p>
+                    <p><strong>Total Price:</strong> @Model.Booking.TotalPrice.ToString("C")</p>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-warning">
+                Could not find booking information.
+            </div>
+        }
+        <a asp-page="/Index" class="btn btn-primary mt-4">Return to Home</a>
+    </div>
+</main>

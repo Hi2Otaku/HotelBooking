@@ -1,0 +1,60 @@
+﻿@page
+@model SampleFE.Pages.Admin.ReviewsModel
+@{
+    ViewData["Title"] = "Manage Reviews";
+    Layout = "_AdminLayout";
+}
+@* <h1 class="fw-bold mb-4">Manage Reviews</h1>
+<div class="card p-4 shadow-sm">
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>User</th>
+                <th>Room ID</th>
+                <th>Rating</th>
+                <th>Content</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var review in Model.AllReviews)
+            {
+                <tr>
+                    <td>@review.UserName</td>
+                    <td>@review.RoomId</td>
+                    <td>@review.Rating / 5</td>
+                    <td>@review.Content</td>
+                    <td>
+                        <form method="post" asp-page-handler="Delete" asp-route-id="@review.Id" class="d-inline">
+                            <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('Are you sure?')">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div> *@
+<h1 class="fw-bold mb-4">Manage Customer Reviews</h1>
+<div class="card p-4 shadow-sm">
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>Guest</th>
+                <th>Room</th>
+                <th>Rating</th>
+                <th>Review</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var review in Model.AllReviews)
+            {
+                <tr>
+                    <td>@Model.GetUserName(review.UserId)</td>
+                    <td>@Model.GetRoomNumber(review.RoomId)</td>
+                    <td>@review.Rating / 5</td>
+                    <td>@review.Content</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

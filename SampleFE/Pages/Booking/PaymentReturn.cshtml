@@ -1,0 +1,27 @@
+﻿@page
+@model SampleFE.Pages.Booking.PaymentReturnModel
+@{
+    ViewData["Title"] = "Payment Result";
+}
+
+<div class="container mt-5">
+    <div class="card">
+        <div class="card-header">
+            <h3>Kết quả thanh toán</h3>
+        </div>
+        <div class="card-body text-center">
+            @if (Model.IsSuccess)
+            {
+                <i class="fas fa-check-circle fa-5x text-success mb-3"></i>
+                <h4 class="text-success">Thanh toán thành công!</h4>
+            }
+            else
+            {
+                <i class="fas fa-times-circle fa-5x text-danger mb-3"></i>
+                <h4 class="text-danger">Thanh toán thất bại!</h4>
+            }            
+            <a asp-page="/Index" class="btn btn-primary">Về trang chủ</a>
+            <a asp-page="/Profile/Index" class="btn btn-secondary">Xem lịch sử đặt phòng</a>
+        </div>
+    </div>
+</div>

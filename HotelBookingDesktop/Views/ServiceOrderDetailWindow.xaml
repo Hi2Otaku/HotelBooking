@@ -1,0 +1,15 @@
+﻿<Window x:Class="HotelBookingDesktop.Views.ServiceOrderDetailWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Service Order Detail" Height="500" Width="650" Background="#F7F9FC" WindowStartupLocation="CenterOwner">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="20">
+            <TextBlock x:Name="OrderHeader"
+                       FontSize="22"
+                       FontWeight="Bold"
+                       Foreground="#2C3E50"
+                       Margin="0 0 0 20"/>
+            <ItemsControl x:Name="ServiceItems"/>
+        </StackPanel>
+    </ScrollViewer>
+</Window>

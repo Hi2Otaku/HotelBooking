@@ -1,0 +1,38 @@
+﻿<Window x:Class="HotelBookingDesktop.Views.AddEditBookingWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:sys="clr-namespace:System;assembly=mscorlib"
+        xmlns:enums="clr-namespace:HotelBookingAPI.Models.Enums;assembly=HotelBookingAPI"
+        Title="Booking Details" SizeToContent="WidthAndHeight" WindowStartupLocation="CenterOwner">
+    <Window.Resources>
+        <ObjectDataProvider MethodName="GetValues" ObjectType="{x:Type sys:Enum}" x:Key="BookingStatusValues">
+            <ObjectDataProvider.MethodParameters>
+                <x:Type TypeName="enums:RoomBookingStatus"/>
+            </ObjectDataProvider.MethodParameters>
+        </ObjectDataProvider>
+    </Window.Resources>
+    <StackPanel Margin="15">
+        <TextBlock Text="Room ID:" />
+        <TextBox x:Name="RoomIdTextBox" Margin="0,5,0,10" Width="250"/>
+
+        <TextBlock Text="User ID:" />
+        <TextBox x:Name="UserIdTextBox" Margin="0,5,0,10" Width="250"/>
+
+        <TextBlock Text="Check-In Date:" />
+        <DatePicker x:Name="CheckInDatePicker" Margin="0,5,0,10" Width="250"/>
+
+        <TextBlock Text="Check-Out Date:" />
+        <DatePicker x:Name="CheckOutDatePicker" Margin="0,5,0,10" Width="250"/>
+
+        <TextBlock Text="Total Price:"/>
+        <TextBox x:Name="TotalPriceTextBox" Margin="0,5,0,10" Width="250"/>
+
+        <TextBlock Text="Booking Status:"/>
+        <ComboBox x:Name="StatusComboBox" ItemsSource="{Binding Source={StaticResource BookingStatusValues}}" Margin="0,5,0,10" Width="250"/>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+            <Button x:Name="SaveButton" Content="Save" Width="80" Click="SaveButton_Click"/>
+            <Button x:Name="CancelButton" Content="Cancel" Width="80" Margin="10,0,0,0" IsCancel="True"/>
+        </StackPanel>
+    </StackPanel>
+</Window>

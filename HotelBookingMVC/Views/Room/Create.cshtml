@@ -1,0 +1,74 @@
+﻿@model HotelBookingMVC.ViewModels.RoomAddVM
+
+<!-- Include SweetAlert2 CSS and JS -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/sweetalert2/11.7.32/sweetalert2.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert2/11.7.32/sweetalert2.all.min.js"></script>
+
+<div>
+    <h2>Create New Room</h2>
+
+    <form id="createRoomForm" method="post" action="/Room/Create">
+        <div asp-validation-summary="ModelOnly" style="color: red;"></div>
+
+        <div style="margin-bottom: 15px;">
+            <label asp-for="RoomId">Room ID:</label>
+            <input asp-for="RoomId" type="text" style="width: 100%; padding: 5px;" />
+            <span asp-validation-for="RoomId" style="color: red;"></span>
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label asp-for="RoomNumber">Room Number:</label>
+            <input asp-for="RoomNumber" type="text" style="width: 100%; padding: 5px;" />
+            <span asp-validation-for="RoomNumber" style="color: red;"></span>
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label asp-for="Capacity">Capacity:</label>
+            <input asp-for="Capacity" type="number" min="1" max="20" style="width: 100%; padding: 5px;" />
+            <span asp-validation-for="Capacity" style="color: red;"></span>
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label asp-for="PricePerNight">Price Per Night:</label>
+            <input asp-for="PricePerNight" type="number" step="0.01" min="0.01" style="width: 100%; padding: 5px;" />
+            <span asp-validation-for="PricePerNight" style="color: red;"></span>
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label asp-for="Description">Description:</label>
+            <textarea asp-for="Description" rows="4" style="width: 100%; padding: 5px;"></textarea>
+            <span asp-validation-for="Description" style="color: red;"></span>
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label asp-for="RoomTypeId">Room Type:</label>
+            <select asp-for="RoomTypeId" asp-items="Model.RoomTypes" style="width: 100%; padding: 5px;">
+                <option value="">-- Select Room Type --</option>
+            </select>
+            <span asp-validation-for="RoomTypeId" style="color: red;"></span>
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label asp-for="IsAvailable">
+                <input asp-for="IsAvailable" type="checkbox" /> Available
+            </label>
+            <span asp-validation-for="IsAvailable" style="color: red;"></span>
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <button type="button" id="createRoomBtn" style="padding: 10px 20px; background-color: #007bff; color: white; border: none; cursor: pointer;">
+                Create Room
+            </button>
+            <a asp-action="Index" style="margin-left: 10px; padding: 10px 20px; background-color: #6c757d; color: white; text-decoration: none; display: inline-block;">
+                Back to List
+            </a>
+        </div>
+        <input type="hidden" id="room-create-success-message" value="@TempData["successMessage"]" />
+        <input type="hidden" id="room-create-error-message" value="@TempData["errorMessage"]" />
+
+    </form>
+</div>
+@section Scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert2/11.7.32/sweetalert2.all.min.js"></script>
+    <script src="~/js/Room/room-create.js"></script>
+}

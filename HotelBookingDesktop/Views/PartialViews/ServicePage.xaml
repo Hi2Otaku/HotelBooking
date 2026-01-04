@@ -1,0 +1,85 @@
+﻿<UserControl x:Class="HotelBookingDesktop.Views.PartialViews.ServicePage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:local="clr-namespace:HotelBookingDesktop.Extensions"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d"
+             d:DesignHeight="600" d:DesignWidth="900">
+    <UserControl.Resources>
+        <local:StatusToActionConverter x:Key="StatusToActionConverter" />
+    </UserControl.Resources>
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="30">
+
+            <!-- Header -->
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="0 10 0 20">
+                <Button x:Name="btnAddService" Content="➕ Add New Service" Width="160" Height="40" Background="#007bff" Foreground="White" FontWeight="Bold" Margin="0 0 20 0" Click="btnAddService_Click" />
+                <TextBlock Text="🧱 Service List" FontSize="24" FontWeight="Bold" Foreground="#007bff" VerticalAlignment="Center"/>
+            </StackPanel>
+
+            <!-- Filters -->
+            <WrapPanel Margin="0 0 0 20" HorizontalAlignment="Left" VerticalAlignment="Center" ItemHeight="40" ItemWidth="200">
+                <TextBox x:Name="SearchBox" Height="35" Margin="5" Tag="Search by name or description" Foreground="Gray"
+                         GotFocus="TextBox_GotFocus" LostFocus="TextBox_LostFocus"/>
+                <ComboBox x:Name="SortByComboBox" Height="35" Margin="5" SelectedIndex="0">
+                    <ComboBoxItem Content="-- Select --"/>
+                    <ComboBoxItem Content="Name"/>
+                    <ComboBoxItem Content="Price"/>
+                </ComboBox>
+                <ComboBox x:Name="StatusComboBox" Height="35" Margin="5" SelectedIndex="0">
+                    <ComboBoxItem Content="-- All --"/>
+                    <ComboBoxItem Content="Available"/>
+                    <ComboBoxItem Content="Disabled"/>
+                </ComboBox>
+                <ComboBox x:Name="OrderComboBox" Height="35" Margin="5" SelectedIndex="0">
+                    <ComboBoxItem Content="Descending"/>
+                    <ComboBoxItem Content="Ascending"/>
+                    
+                </ComboBox>
+                <Button Content="🔍 Apply Filter" Height="35" Margin="10 5" Background="#007bff" Foreground="White" FontWeight="Bold" Click="ApplyFilter_Click"/>
+            </WrapPanel>
+
+            <!-- Service Cards -->
+            <ItemsControl x:Name="ServiceItemsControl">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel IsItemsHost="True" ItemWidth="300" Margin="0 0 0 20"/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border BorderBrush="LightGray" BorderThickness="1" CornerRadius="10" Margin="10" Width="280" MouseLeftButtonUp="ServiceCard_Click">
+                            <StackPanel Margin="10">
+                                <Image Height="100" Source="{Binding ImageUrl}" Stretch="UniformToFill"/>
+                                <TextBlock Text="{Binding Name}" Foreground="Green" FontWeight="Bold" FontSize="16" Margin="0 5"/>
+                                <TextBlock Text="{Binding Description}" Foreground="Gray" FontSize="14"/>
+                                <TextBlock Text="{Binding Price}" Foreground="Red" FontWeight="Bold" Margin="0 10"/>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="0 5">
+                                    <Button Content="✏ Edit" Background="#17c9e1" Foreground="White" Margin="2" Width="60" Click="btnEditService_Click"  DataContext="{Binding}"/>
+                                    <Button Content="🗑 Delete" Background="#f84d5a" Foreground="White" Margin="2" Width="70" Click="btnDeleteService_Click" />
+                                    <Button Background="gold"
+                                    Foreground="Black"
+                                    Margin="2"
+                                    Width="80"
+                                    Click="btnChangeServiceStatus_Click"
+                                    Content="{Binding IsAvailable, Converter={StaticResource StatusToActionConverter}}" />        
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <!-- Pagination -->
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0 20 0 0">
+                <Button Content="Previous" Margin="5" Width="80" Click="Previous_Click"/>
+                <TextBlock x:Name="PageInfo" Text="Page 1 of 1" VerticalAlignment="Center" FontWeight="Bold" Margin="10"/>
+                <Button Content="Next" Margin="5" Width="80" Click="Next_Click"/>
+            </StackPanel>
+
+        </StackPanel>
+    </ScrollViewer>
+    
+</UserControl>

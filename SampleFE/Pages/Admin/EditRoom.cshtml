@@ -1,0 +1,106 @@
+﻿@page
+@model SampleFE.Pages.Admin.EditRoomModel
+@{
+    ViewData["Title"] = "Edit Room";
+    Layout = "_AdminLayout";
+}
+@* <h1 class="fw-bold mb-4">Edit Room</h1>
+<div class="card p-4 shadow-sm">
+    <form method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+        <input type="hidden" asp-for="Id" />
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label asp-for="Input.RoomNumber" class="form-label"></label>
+                <input asp-for="Input.RoomNumber" class="form-control" />
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Input.RoomTypeId" class="form-label">Room Type</label>
+                <select asp-for="Input.RoomTypeId" asp-items="Model.RoomTypeOptions" class="form-select"></select>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Input.Capacity" class="form-label"></label>
+                <input asp-for="Input.Capacity" class="form-control" />
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Input.PricePerNight" class="form-label"></label>
+                <input asp-for="Input.PricePerNight" class="form-control" />
+            </div>
+            <div class="col-12">
+                <label asp-for="Input.Description" class="form-label"></label>
+                <textarea asp-for="Input.Description" class="form-control" rows="3"></textarea>
+            </div>
+        </div>
+        <div class="mt-4">
+            <button type="submit" class="btn btn-primary">Update Room</button>
+            <a asp-page="/Admin/Rooms" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div> *@
+<h1 class="fw-bold mb-4">Edit Room: @Model.Input.RoomNumber</h1>
+
+<div class="card p-4 shadow-sm">
+    <form method="post">
+        <input type="hidden" asp-for="roomId" />
+        <input type="hidden" asp-for="Input.RoomId" />
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label asp-for="Input.RoomNumber" class="form-label"></label>
+                <input asp-for="Input.RoomNumber" class="form-control" />
+                <span asp-validation-for="Input.RoomNumber" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Input.RoomTypeId" class="form-label">Room Type</label>
+                <select asp-for="Input.RoomTypeId" asp-items="Model.RoomTypeOptions" class="form-select">
+                </select>
+                <span asp-validation-for="Input.RoomTypeId" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Input.Capacity" class="form-label"></label>
+                <input asp-for="Input.Capacity" class="form-control" />
+                <span asp-validation-for="Input.Capacity" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Input.PricePerNight" class="form-label"></label>
+                <input asp-for="Input.PricePerNight" class="form-control" />
+                <span asp-validation-for="Input.PricePerNight" class="text-danger"></span>
+            </div>
+            <div class="col-12">
+                <label asp-for="Input.Description" class="form-label"></label>
+                <textarea asp-for="Input.Description" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="Input.Description" class="text-danger"></span>
+            </div>
+            <div class="col-12">
+                <div class="form-check">
+                    <input asp-for="Input.IsAvailable" class="form-check-input" />
+                    <label asp-for="Input.IsAvailable" class="form-check-label"></label>
+                </div>
+            </div>
+        </div>
+
+        <hr class="my-4">
+        <h5 class="fw-bold mb-3">Assign Services</h5>
+        <div class="row">
+            @for (var i = 0; i < Model.AvailableServices.Count; i++)
+            {
+                <div class="col-md-4">
+                    <div class="form-check">
+                        <input type="hidden" asp-for="AvailableServices[i].Id" />
+                        <input type="hidden" asp-for="AvailableServices[i].Name" />
+                        <input type="checkbox" asp-for="AvailableServices[i].IsSelected" class="form-check-input" />
+                        <label class="form-check-label" asp-for="AvailableServices[i].IsSelected">
+                            @Model.AvailableServices[i].Name
+                        </label>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="mt-4">
+            <button type="submit" class="btn btn-primary">Update Room</button>
+            <a asp-page="/Admin/Rooms" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>

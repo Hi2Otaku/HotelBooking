@@ -1,0 +1,89 @@
+﻿@page
+@model SampleFE.Pages.Admin.ServicesModel
+@{
+    ViewData["Title"] = "Manage Services";
+    Layout = "_AdminLayout";
+}
+@* <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="fw-bold m-0">Manage Services</h1>
+    <a asp-page="/Admin/AddService" class="btn btn-primary">+ Add New Service</a>
+</div>
+<div class="card p-4 shadow-sm">
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var service in Model.AllServices)
+            {
+                <tr>
+                    <td>@service.Name</td>
+                    <td>@service.Price.ToString("C")</td>
+                    <td>
+                        @if (service.IsAvailable)
+                        {
+                            <span class="badge bg-success">Available</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">Unavailable</span>
+                        }
+                    </td>
+                    <td>
+                        <a asp-page="/Admin/EditService" asp-route-id="@service.Id" class="btn btn-sm btn-outline-secondary">Edit</a>
+                        <form method="post" asp-page-handler="Delete" asp-route-id="@service.Id" class="d-inline">
+                            <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('Are you sure?')">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div> *@
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="fw-bold m-0">Manage Services</h1>
+    <a asp-page="/Admin/AddService" class="btn btn-primary">+ Add New Service</a>
+</div>
+<div class="card p-4 shadow-sm">
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>Service Name</th>
+                <th>Price</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var service in Model.AllServices)
+            {
+                <tr>
+                    <td>@service.Name</td>
+                    <td>@service.Price.ToString("C")</td>
+                    <td>
+                        @if (service.IsAvailable)
+                        {
+                            <span class="badge bg-success">Available</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">Unavailable</span>
+                        }
+                    </td>
+                    <td>
+                        <a asp-page="/Admin/EditService" asp-route-id="@service.Id" class="btn btn-sm btn-outline-secondary">Edit</a>
+
+                        <a asp-page="./AddServiceImage" asp-route-serviceId="@service.Id" class="btn btn-sm btn-outline-info ms-1">
+                            Images
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

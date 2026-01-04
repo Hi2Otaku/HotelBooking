@@ -1,0 +1,81 @@
+﻿<Window x:Class="HotelBookingDesktop.Views.Dialogs.AddRoomDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Add New Room" Height="450" Width="500"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <Grid Margin="20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <!-- Room ID Label -->
+                <RowDefinition Height="Auto"/>
+                <!-- Room ID TextBox -->
+                <RowDefinition Height="Auto"/>
+                <!-- Room Number Label -->
+                <RowDefinition Height="Auto"/>
+                <!-- Room Number TextBox -->
+                <RowDefinition Height="Auto"/>
+                <!-- Capacity Label -->
+                <RowDefinition Height="Auto"/>
+                <!-- Capacity TextBox -->
+                <RowDefinition Height="Auto"/>
+                <!-- Price Label -->
+                <RowDefinition Height="Auto"/>
+                <!-- Price TextBox -->
+                <RowDefinition Height="Auto"/>
+                <!-- Room Type Label -->
+                <RowDefinition Height="Auto"/>
+                <!-- Room Type ComboBox -->
+                <RowDefinition Height="Auto"/>
+                <!-- Description/Checkbox -->
+                <RowDefinition Height="Auto"/>
+                <!-- Buttons -->
+            </Grid.RowDefinitions>
+
+            <!-- Room ID (String - User Input) -->
+            <Label Content="Room ID:" Grid.Row="0" Margin="0,0,0,5"/>
+            <TextBox x:Name="txtRoomId" Grid.Row="1" Height="25" Margin="0,0,0,10" 
+                     ToolTip="Enter a unique room identifier"/>
+
+            <!-- Room Number -->
+            <Label Content="Room Number:" Grid.Row="2" Margin="0,0,0,5"/>
+            <TextBox x:Name="txtRoomNumber" Grid.Row="3" Height="25" Margin="0,0,0,10"
+                     ToolTip="Enter the room number"/>
+
+            <!-- Capacity -->
+            <Label Content="Capacity:" Grid.Row="4" Margin="0,0,0,5"/>
+            <TextBox x:Name="txtCapacity" Grid.Row="5" Height="25" Margin="0,0,0,10"
+                     ToolTip="Enter the maximum number of guests"
+                     PreviewTextInput="txtCapacity_PreviewTextInput"/>
+
+            <!-- Price per Night -->
+            <Label Content="Price per Night:" Grid.Row="6" Margin="0,0,0,5"/>
+            <TextBox x:Name="txtPricePerNight" Grid.Row="7" Height="25" Margin="0,0,0,10"
+                     ToolTip="Enter the price per night in USD"
+                     PreviewTextInput="txtPricePerNight_PreviewTextInput"/>
+
+            <!-- Room Type -->
+            <Label Content="Room Type:" Grid.Row="8" Margin="0,0,0,5"/>
+            <ComboBox x:Name="cmbRoomType" Grid.Row="9" Height="25" Margin="0,0,0,10"
+                      ToolTip="Select the room type"/>
+
+            <!-- Description + Checkbox -->
+            <StackPanel Grid.Row="10">
+                <Label Content="Description:" Margin="0,0,0,5"/>
+                <TextBox x:Name="txtDescription" Height="60" TextWrapping="Wrap" AcceptsReturn="True" 
+                         Margin="0,0,0,10" ToolTip="Enter room description (optional)"/>
+                <CheckBox x:Name="chkIsAvailable" Content="Available" IsChecked="True" Margin="0,0,0,10"
+                          ToolTip="Check if the room is available for booking"/>
+            </StackPanel>
+
+            <!-- Buttons -->
+            <StackPanel Grid.Row="11" Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Name="btnSave" Content="Save" Width="80" Height="30" Margin="0,0,10,0" 
+                        Click="Save_Click" IsDefault="True"/>
+                <Button Name="btnCancel" Content="Cancel" Width="80" Height="30" 
+                        Click="Cancel_Click" IsCancel="True"/>
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
+</Window>

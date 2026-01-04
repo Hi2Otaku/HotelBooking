@@ -1,0 +1,243 @@
+﻿@page
+@using HotelBookingAPI.Models.Enums
+@model HotelBooking.WebApp.Pages.Profile.IndexModel
+
+@{
+	ViewData["Title"] = "My Profile";
+}
+<main>
+	<div class="container py-5">
+		<h1 class="fw-bold mb-5">My Profile</h1>
+
+		<div class="card shadow-sm p-4 mb-4">
+			<h2 class="fw-bold">@Model.user.UserName</h2>
+			<p class="text-muted">@Model.user.Email</p>
+		</div>
+
+		<h3 class="fw-bold mb-3">My Bookings</h3>
+
+		<div class="list-group">
+			@if (Model.UserBookings.Any())
+			{
+				@foreach (var booking in Model.UserBookings)
+				{
+					<!-- Booking Detail Trigger -->
+					<div class="list-group-item" data-bs-toggle="modal" data-bs-target="#bookingDetailModal_@booking.Id" style="cursor: pointer;">
+						<div class="d-flex w-100 justify-content-between">
+							<h5 class="mb-1">Room @booking.RoomNumber</h5>
+							<small>@booking.CheckInDate.ToShortDateString() - @booking.CheckOutDate.ToShortDateString()</small>
+						</div>
+						<p class="mb-1">Status: <span class="badge bg-success">@booking.BookingStatus</span></p>
+					</div>
+
+					<!-- Booking Detail Modal -->
+					<div class="modal fade" id="bookingDetailModal_@booking.Id" tabindex="-1" aria-labelledby="bookingDetailModalLabel_@booking.Id" aria-hidden="true">
+						<div class="modal-dialog modal-dialog-centered">
+							<div class="modal-content">
+								<div class="modal-header">
+									<h5 class="modal-title" id="bookingDetailModalLabel_@booking.Id">Booking Detail - Room @booking.RoomNumber</h5>
+									<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+								</div>
+								<div class="modal-body">
+									<p><strong>Check-in:</strong> @booking.CheckInDate.ToString("dd/MM/yyyy")</p>
+									<p><strong>Check-out:</strong> @booking.CheckOutDate.ToString("dd/MM/yyyy")</p>
+									<p><strong>Status:</strong> <span class="badge bg-success">@booking.BookingStatus</span></p>
+									<p><strong>Customer:</strong> @Model.user.UserName</p>
+								</div>
+								<div class="modal-footer">
+									<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                    @if (booking.BookingStatus == HotelBookingAPI.Models.Enums.RoomBookingStatus.CheckedIn)
+                                    {
+										<button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#serviceModal_@booking.Id">Order Service</button>
+									}
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<!-- Service Modal -->
+					<div class="modal fade" id="serviceModal_@booking.Id" tabindex="-1" aria-labelledby="serviceModalLabel_@booking.Id" aria-hidden="true">
+						<div class="modal-dialog modal-xl modal-dialog-scrollable modal-dialog-centered">
+							<div class="modal-content">
+								<div class="modal-header">
+									<h5 class="modal-title" id="serviceModalLabel_@booking.Id">Available Services</h5>
+									<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+								</div>
+								<div class="modal-body">
+									<div class="row">
+										<!-- Left column: Services -->
+										<div class="col-md-8 border-end">
+											@if (booking.Services.Any())
+											{
+												<div class="row">
+													@foreach (var service in booking.Services)
+													{
+														<div class="col-md-6 mb-3">
+															<div class="card shadow-sm h-100">
+																<img src="@service.ImageUrl" class="card-img-top" alt="@service.Name" style="height: 200px; object-fit: cover;">
+																<div class="card-body">
+																	<h5 class="card-title">@service.Name</h5>
+																	<p class="card-text">@service.Description</p>
+																	<p>
+																		<strong>Status:</strong>
+																		@if (service.IsAvailable)
+																		{
+																			<span class="badge bg-success">Available</span>
+																		}
+																		else
+																		{
+																			<span class="badge bg-secondary">Not Available</span>
+																		}
+																	</p>
+																	<p><strong>Price:</strong> VNĐ @service.Price</p>
+																	<button class="btn btn-sm btn-outline-primary mt-2 add-service-btn"
+																			data-booking-id="@booking.Id"
+																			data-service-id="@service.Id"
+																			data-service-name="@service.Name"
+																			data-service-price="@service.Price"
+																			title="@(service.IsAvailable ? "Add this service" : "Service not available")"
+																	@(service.IsAvailable ? "" : "disabled style='filter: blur(1px); pointer-events: none;'")>
+																		Add
+																	</button>
+																</div>
+															</div>
+														</div>
+													}
+												</div>
+											}
+											else
+											{
+												<p>No services available for this booking.</p>
+											}
+										</div>
+
+										<!-- Right column: Ordered Items & Form -->
+										<div class="col-md-4">
+											<form method="post" asp-page-handler="ConfirmOrder" id="orderForm_@booking.Id">
+												<input type="hidden" name="RoomBookingId" value="@booking.Id" />
+												<h5 class="mb-3">Your Order</h5>
+												<ul class="list-group mb-3 ordered-services" id="orderedServicesList_@booking.Id">
+													<!-- JS will populate here -->
+												</ul>
+												<div class="d-flex justify-content-between border-top pt-2 fw-bold">
+													<span>Total:</span>
+													<span class="total-price" id="totalPrice_@booking.Id">VNĐ 0</span>
+												</div>
+												<div id="hiddenInputs_@booking.Id"></div>
+												<div class="d-grid mt-3">
+													<button type="button" class="btn btn-primary confirm-order-btn" data-booking-id="@booking.Id">Confirm Order</button>
+												</div>
+											</form>
+										</div>
+									</div>
+								</div>
+								<div class="modal-footer">
+									<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+								</div>
+							</div>
+						</div>
+					</div>
+				}
+			}
+			else
+			{
+				<p>You have no bookings.</p>
+			}
+		</div>
+	</div>
+</main>
+
+<!-- SweetAlert2 CDN -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const addedItems = {};
+
+        document.querySelectorAll('.add-service-btn').forEach(button => {
+            button.addEventListener('click', function () {
+                const bookingId = this.dataset.bookingId;
+                const serviceId = this.dataset.serviceId;
+                const serviceName = this.dataset.serviceName;
+                const servicePrice = parseFloat(this.dataset.servicePrice);
+                const listId = `orderedServicesList_${bookingId}`;
+                const totalId = `totalPrice_${bookingId}`;
+                const hiddenInputsDiv = document.getElementById(`hiddenInputs_${bookingId}`);
+
+                if (!addedItems[bookingId]) addedItems[bookingId] = {};
+                if (addedItems[bookingId][serviceId]) return;
+
+                addedItems[bookingId][serviceId] = servicePrice;
+
+                const ul = document.getElementById(listId);
+                const li = document.createElement('li');
+                li.className = 'list-group-item d-flex justify-content-between align-items-center';
+                li.dataset.serviceId = serviceId;
+                li.innerHTML = `
+                    <span>${serviceName}</span>
+                    <div>
+                        <strong>${servicePrice.toFixed(2)}</strong>
+                        <button type="button" class="btn btn-sm btn-danger ms-2 remove-service-btn">×</button>
+                    </div>
+                `;
+                ul.appendChild(li);
+
+                const input = document.createElement("input");
+                input.type = "hidden";
+                input.name = "ServiceIds";
+                input.value = serviceId;
+                input.dataset.serviceId = serviceId;
+                hiddenInputsDiv.appendChild(input);
+
+                updateTotal(bookingId);
+
+                li.querySelector('.remove-service-btn').addEventListener('click', function () {
+                    delete addedItems[bookingId][serviceId];
+                    li.remove();
+                    const toRemove = hiddenInputsDiv.querySelector(`input[data-service-id="${serviceId}"]`);
+                    if (toRemove) toRemove.remove();
+                    updateTotal(bookingId);
+                });
+            });
+        });
+
+        function updateTotal(bookingId) {
+            const total = Object.values(addedItems[bookingId] || {}).reduce((acc, val) => acc + val, 0);
+            document.getElementById(`totalPrice_${bookingId}`).textContent = `VNĐ ${total.toFixed(2)}`;
+        }
+
+        // SweetAlert2 confirmation
+        document.querySelectorAll(".confirm-order-btn").forEach(button => {
+            button.addEventListener("click", function () {
+                const bookingId = this.dataset.bookingId;
+                const form = document.getElementById(`orderForm_${bookingId}`);
+                Swal.fire({
+                    title: 'Confirm Order?',
+                    text: "Are you sure you want to order these services?",
+                    icon: 'question',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Yes, order it!'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        form.submit();
+                    }
+                });
+            });
+        });
+    });
+     document.addEventListener("DOMContentLoaded", function () {
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <text>
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Success!',
+                        text: '@TempData["SuccessMessage"]',
+                        confirmButtonColor: '#3085d6'
+                    });
+        </text>
+    }
+        });
+</script>

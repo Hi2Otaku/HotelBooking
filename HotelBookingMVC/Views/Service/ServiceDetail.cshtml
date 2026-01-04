@@ -1,0 +1,140 @@
+﻿@using HotelBookingAPI.Models.Entities;
+@using HotelBookingAPI.Models.DTO.Service;
+@using HotelBookingAPI.Models.DTO;
+@model ServiceDetailDto
+
+<div class="container mt-5">
+    <h2 class="mb-4">Service Detail</h2>
+
+    <div class="card shadow-lg p-4 mb-5 bg-white rounded">
+        <div class="card-body">
+            <h4 class="card-title">@Model.Name</h4>
+            <p class="card-text text-muted">@Model.Description</p>
+
+            <p><strong>Price:</strong> @Model.Price.ToString("C")</p>
+            <p><strong>Available:</strong> 
+                @if (Model.IsAvailable)
+                {
+                        <span class="badge bg-success">Yes</span>
+                }
+                else
+                {
+                        <span class="badge bg-danger">No</span>
+                }
+            </p>
+
+            <hr />
+            <h5>Applicable Rooms:</h5>
+                        @if (Model.Rooms.Any())
+                        {
+                            <button type="button" class="btn btn-primary mt-2" data-bs-toggle="modal" data-bs-target="#roomAssignmentModal">
+                                Adjust services in rooms
+                            </button>
+                        }
+                        else
+                        {
+                        <p class="text-muted">No rooms assigned to this service.</p>
+                            <button type="button" class="btn btn-primary mt-2" data-bs-toggle="modal" data-bs-target="#roomAssignmentModal">
+                                Assign to Room
+                            </button>
+                        }
+            <a href="/Service/AssignToAllRooms?serviceId=@Model.Id" class="btn btn-primary mt-2">
+                            Assign to all rooms
+             </a>
+
+        </div>
+    </div>
+
+     <a href="/Service/ServiceList" class="btn btn-outline-secondary mt-3">
+             <i class="bi bi-plus-circle"></i> Back to service list
+      </a>
+
+
+</div>
+
+<div class="modal fade" id="roomAssignmentModal" tabindex="-1" aria-labelledby="roomAssignmentModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="roomAssignmentModalLabel">Select Rooms for @Model.Name</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <form method="post"  asp-action="AssignServicesToRooms" asp-route-ServiceId="@Model.Id">
+        <div class="modal-body">
+          <div class="d-flex flex-wrap gap-2">
+                        @* AllRooms should be available via ViewData or you can preload it *@
+                        @{
+                            var assignedRoomIds = Model.Rooms.Select(r => r.Id).ToHashSet();
+                            var allRooms = ViewData["AllRooms"] as List<RoomDto>;
+                        }
+
+                        @if (allRooms != null)
+                        {
+                            foreach (var room in allRooms)
+                            {
+                                var isAssigned = assignedRoomIds.Contains(room.Id);
+                                var roomClass = isAssigned ? "selected-room" : "unselected-room";
+                    <div class="room-seat @roomClass" onclick="toggleRoom(this)">
+                        <input type="checkbox" name="SelectedRoomIds" value="@room.Id" class="d-none" @(isAssigned ? "checked" : "") />
+                        <strong>@room.RoomNumber</strong><br />
+                                    @if (@room.IsAvailable)
+                                    {
+                                        <span class="text-sm">Available</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-sm">Not Available</span>
+                                    }
+                                </div>
+                            }
+                        }
+                        else
+                        {
+                    <p>No rooms available.</p>
+                        }
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-primary">Save</button>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+ <style>
+    .room-seat {
+        width: 100px;
+        height: 80px;
+        text-align: center;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        padding: 8px;
+        cursor: pointer;
+        transition: 0.2s ease;
+    }
+
+    .room-seat:hover {
+        background-color: #f0f0f0;
+    }
+
+    .selected-room {
+        background-color: #28a745;
+        color: white;
+        font-weight: bold;
+    }
+
+    .unselected-room {
+        background-color: #e0e0e0;
+    }
+</style>
+
+    <script>
+    function toggleRoom(el) {
+        const checkbox = el.querySelector("input[type='checkbox']");
+        checkbox.checked = !checkbox.checked;
+        el.classList.toggle("selected-room");
+        el.classList.toggle("unselected-room");
+    }
+</script>

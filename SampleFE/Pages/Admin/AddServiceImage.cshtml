@@ -1,0 +1,79 @@
+﻿@page
+@model SampleFE.Pages.Admin.AddServiceImageModel
+@{
+	ViewData["Title"] = "Manage Service Image";
+	Layout = "_AdminLayout";
+}
+
+<style>
+	.image-gallery-item {
+		position: relative;
+	}
+
+		.image-gallery-item .delete-btn {
+			position: absolute;
+			top: 10px;
+			right: 10px;
+			z-index: 10;
+		}
+
+	.img-thumbnail {
+		width: 100%;
+		height: 200px;
+		object-fit: cover;
+	}
+</style>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+	<h2 class="mb-0">Manage Images for Service: <span class="text-primary">@Model.Service.Name</span></h2>
+	<a asp-page="./Index" class="btn btn-secondary">Back to List</a>
+</div>
+
+<div class="card shadow-sm mb-4">
+	<div class="card-header">
+		<h4 class="mb-0">🖼️ Upload New Images</h4>
+	</div>
+	<div class="card-body">
+		<form method="post" enctype="multipart/form-data">
+			<div class="mb-3">
+				<label asp-for="NewImages" class="form-label">Select images</label>
+				<input asp-for="NewImages" type="file" class="form-control">
+				<span asp-validation-for="NewImages" class="text-danger"></span>
+			</div>
+			<button type="submit" class="btn btn-primary">Upload Images</button>
+		</form>
+	</div>
+</div>
+
+<div class="card shadow-sm">
+	<div class="card-header">
+		<h4 class="mb-0">📷 Existing Images</h4>
+	</div>
+	<div class="card-body">
+		@if (Model.Service.ImageUrl != null && Model.Service.ImageUrl.Trim() != "")
+		{
+			<div class="row g-3">
+					<div class="col-lg-3 col-md-4 col-sm-6">
+						<div class="image-gallery-item card">
+							<img src="@Model.Service.ImageUrl" class="img-thumbnail" alt="Room Image">
+
+							<form method="post" asp-page-handler="Delete">	
+								<input type="hidden" name="serviceId" value="@Model.ServiceId"/>
+								<button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Bạn chắc chắn muốn xóa ảnh này?')">
+									<i class="fas fa-trash-alt">Delete</i>
+								</button>
+							</form>
+						</div>
+					</div>				
+			</div>
+		}
+		else
+		{
+			<p class="text-muted">This room doesn't have any images yet.</p>
+		}
+	</div>
+</div>
+
+@section Scripts {
+	<script src="https://kit.fontawesome.com/your-fontawesome-kit.js"></script>
+}
